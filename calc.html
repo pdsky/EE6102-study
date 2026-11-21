@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EE6102 计算题速查</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+:root{
+  --paper:#F4F3EE;--surface:#FFFFFF;--surface-2:#ECEAE3;--line:#DCD9CF;--line-strong:#BEB9AB;
+  --ink:#1B2230;--ink-soft:#3B4456;--muted:#6B7180;
+  --accent:#1F3A6B;--accent-soft:#E2E8F3;--mark:#C8372D;--mark-soft:#F9E3E0;
+  --good:#1C7A4E;--good-soft:#DDEFE4;--warn:#8F5B00;--warn-soft:#F5EACB;
+  --f-ui:"Archivo","Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --f-body:"Noto Sans SC","Archivo",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --paper:#11141A;--surface:#181D26;--surface-2:#202733;--line:#2C3443;--line-strong:#3D4759;--ink:#E7EAF0;--ink-soft:#C3CAD6;--muted:#8D96A7;
+  --accent:#93AEE8;--accent-soft:#1F2A44;--mark:#FF7A6E;--mark-soft:#3A1E1F;--good:#5DCB95;--good-soft:#16322A;--warn:#E5B451;--warn-soft:#3A2F15}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --paper:#11141A;--surface:#181D26;--surface-2:#202733;--line:#2C3443;--line-strong:#3D4759;--ink:#E7EAF0;--ink-soft:#C3CAD6;--muted:#8D96A7;
+  --accent:#93AEE8;--accent-soft:#1F2A44;--mark:#FF7A6E;--mark-soft:#3A1E1F;--good:#5DCB95;--good-soft:#16322A;--warn:#E5B451;--warn-soft:#3A2F15}
+*{box-sizing:border-box}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;font-family:var(--f-ui);font-size:13px;text-decoration:none;color:var(--ink-soft);border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 12px}
+.nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 70px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+h1{font-family:var(--f-ui);font-size:clamp(28px,6vw,40px);line-height:1.15;margin:0 0 10px}
+.lede{color:var(--ink-soft);margin:0 0 12px;max-width:68ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.meta span{font-family:var(--f-ui);font-size:12.5px;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.meta span.hot{background:var(--mark-soft);color:var(--mark)}
+section{margin-top:34px}
+h2{font-family:var(--f-ui);font-size:23px;margin:0 0 4px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.3}
+.kicker{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+h3{font-family:var(--f-ui);font-size:16.5px;margin:22px 0 8px}
+p{margin:6px 0}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.rule{background:var(--warn-soft);border-radius:10px;padding:10px 16px;margin:12px 0}
+.rule ol{margin:4px 0;padding-left:20px}.rule li{margin:3px 0}
+.q{border-left:3px solid var(--accent);background:var(--surface);border-radius:0 10px 10px 0;padding:10px 16px;margin:10px 0}
+.q .src{font-family:var(--f-mono);font-size:12px;color:var(--accent)}
+pre{font-family:var(--f-mono);font-size:12.6px;line-height:1.6;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;overflow-x:auto;white-space:pre}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--surface-2);font-family:var(--f-ui);font-weight:600;white-space:nowrap}
+td.ans{font-weight:600}
+td.c{text-align:center;font-family:var(--f-mono);font-size:12.5px}
+td.c.no{color:var(--muted)}
+.num{font-family:var(--f-mono);font-size:13px}
+ul.pit{margin:6px 0;padding-left:20px}ul.pit li{margin:3px 0}
+.tag{display:inline-block;font-family:var(--f-ui);font-size:11.5px;padding:0 7px;border-radius:5px;background:var(--mark-soft);color:var(--mark);margin-right:4px}
+.add{display:inline-block;font-family:var(--f-ui);font-size:11px;padding:0 6px;border-radius:5px;background:var(--good-soft);color:var(--good);margin-left:4px;vertical-align:1px}
+sup{line-height:0}
+.foot{font-size:12.5px;color:var(--muted);margin-top:30px}
+@media print{
+  :root{--paper:#fff}
+  .nav{display:none}
+  body{font-size:12.5px}
+  .wrap{max-width:none;padding:0}
+  section{margin-top:18px}
+  section#s1,section#s4,section#s7{break-before:page}
+  h2,h3,.kicker,.q{break-after:avoid}
+  pre,.q,tr,.box,.rule,ul.pit li{break-inside:avoid}
+  pre{font-size:11px;white-space:pre-wrap}
+  a{color:inherit;text-decoration:none}
+}
+@page{size:A4;margin:14mm 13mm}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="章节">
+<a href="index.html">← 小白课首页</a><a href="EE6102_calc_sheet.pdf">⬇ PDF 版</a><a href="#rules">答题规则</a><a href="#map">5 份卷总览</a><a href="#s1">01 暴力破解</a><a href="#s2">02 DoS</a><a href="#s3">03 风险分</a><a href="#s4">04 RSA</a><a href="#s5">05 DH</a><a href="#s6">06 防火墙</a><a href="#s7">07 区块链</a><a href="#diff">整理说明</a>
+</nav>
+<main class="wrap">
+<p class="eyebrow">EE6102 · 期末复习 · 整理版</p>
+<h1>七类计算题速查</h1>
+<p class="lede">在同学分享的《七类计算题速查手册》基础上整理：每个数字都用程序重新验算过；每类题补全了 5 份往年卷（2023-24 S2 至 2025-26 S2）里的<b>所有</b>同类计算题和答案；并加上老师 W11 复习课说的答题规则。原手册里的英文解答已核对，保留原样，可以直接照着写。</p>
+<div class="meta"><span class="hot">11/26（周四）17:00</span><span>4 题全答 · 每题都有计算</span><span class="hot">Q4 = 区块链</span><span>闭卷 · 往年都是 3 小时</span><span>只带 NTU 批准的计算器（没有 mod 键）</span></div>
+
+<section id="rules">
+<div class="rule"><b>每道计算题都要写的四样东西</b>（原手册 + 老师 W11 复习课）
+<ol>
+<li><b>Assumptions</b>：单位（G = 10<sup>9</sup>，K = 1024，1 byte = 8 bits，1 MB = 10<sup>6</sup> bytes，1 year = 365 days）、忽略包头开销等。老师：“写出假设”的小问不答会扣分。</li>
+<li><b>公式先写符号，再代数，再出结果</b>；mod 运算每一步都写出来。老师：只写两行结果的 15 分题 “probably only two marks”。</li>
+<li><b>结论句 + 一句解释</b>：为什么变大 / 变小、安全不安全、扛不扛得住。</li>
+<li>简答按要点给分，<b>每个要点 2 分</b>，用 bullet point 写；<b>每道大题从新的一页开始写</b>（NTU 规定）。</li>
+</ol></div>
+</section>
+
+<section id="map">
+<p class="kicker">00 · Overview</p>
+<h2>5 份往年卷：哪年考了哪类</h2>
+<p>RSA 和密码暴力破解每份都考；DH、DoS 包数 5 份里有 4 份；<b>每份卷的 Q4 都是区块链</b>，其中 3 份带计算。丢分几乎都出在<b>单位换算</b>和 <b>mod 运算没写过程</b>上。</p>
+<div class="tbl"><table>
+<tr><th>题型</th><th>25-26 S2<br><span class="num">2026 年 4/5 月</span></th><th>25-26 S1<br><span class="num">2025 年 11/12 月</span></th><th>24-25 S2</th><th>24-25 S1</th><th>23-24 S2</th><th>次数</th></tr>
+<tr><td>01 暴力破解</td><td class="c">Q3(a)</td><td class="c">Q1(a)</td><td class="c">Q1(b)</td><td class="c">Q3(a)(i)</td><td class="c">Q3(a)(ii)</td><td class="c"><b>5/5</b></td></tr>
+<tr><td>02 DoS 包数</td><td class="c">Q2(b)</td><td class="c no">—</td><td class="c">Q3(b)</td><td class="c">Q3(b)(i)</td><td class="c">Q3(b)(ii)(iii)</td><td class="c"><b>4/5</b></td></tr>
+<tr><td>03 风险分</td><td class="c no">—</td><td class="c">Q2(b)</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c">1/5</td></tr>
+<tr><td>04 RSA</td><td class="c">Q1(a)</td><td class="c">Q2(a)</td><td class="c">Q3(a)</td><td class="c">Q1(a)</td><td class="c">Q1(b)</td><td class="c"><b>5/5</b></td></tr>
+<tr><td>05 Diffie-Hellman</td><td class="c">Q2(a)</td><td class="c no">—</td><td class="c">Q2(a)</td><td class="c">Q2(a)</td><td class="c">Q2(b)</td><td class="c"><b>4/5</b></td></tr>
+<tr><td>06 防火墙吞吐量</td><td class="c no">—</td><td class="c">Q3(a)</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c">1/5</td></tr>
+<tr><td>07 区块链</td><td class="c">Q4(a)</td><td class="c">Q4(b)</td><td class="c">Q4(a)(i)</td><td class="c no">—（简答）</td><td class="c no">—（简答）</td><td class="c">3/5</td></tr>
+</table></div>
+<h3>核心公式</h3>
+<div class="tbl"><table>
+<tr><th>#</th><th>题型</th><th>公式</th></tr>
+<tr><td>01</td><td>暴力破解</td><td class="num">N = C<sup>L</sup>；t = N ÷ R；年 = t ÷ 3.1536×10<sup>7</sup>；botnet：R 乘以台数</td></tr>
+<tr><td>02</td><td>DoS 包数</td><td class="num">pps = 链路 bit/s ÷ (包 bytes × 8)；每台 = 总数 ÷ 台数</td></tr>
+<tr><td>03</td><td>风险分</td><td class="num">Risk = TL × VL × AV（最大 125）</td></tr>
+<tr><td>04</td><td>RSA</td><td class="num">n = pq；φ = (p−1)(q−1)；d = (kφ+1) ÷ e；C = M<sup>e</sup> mod n；M = C<sup>d</sup> mod n</td></tr>
+<tr><td>05</td><td>DH</td><td class="num">A = g<sup>a</sup> mod p；B = g<sup>b</sup> mod p；K = B<sup>a</sup> = A<sup>b</sup> mod p</td></tr>
+<tr><td>06</td><td>防火墙</td><td class="num">吞吐量 bit/s = pps × bytes × 8；需要的 pps = 链路 ÷ (bytes × 8)</td></tr>
+<tr><td>07</td><td>区块链</td><td class="num">TPB = 块大小 ÷ 交易大小；TPS = TPB ÷ 秒；Mbps = TPS × bytes × 8 ÷ 10<sup>6</sup></td></tr>
+</table></div>
+<h3>单位常量</h3>
+<div class="tbl"><table>
+<tr><th>符号</th><th>值</th><th>用在</th></tr>
+<tr><td>K（包大小、交易大小）</td><td class="num">1024</td><td>DoS（23-24 S2 写明 “K = 1024”）、复习课模拟卷 800 TPS × 1 K</td></tr>
+<tr><td>M / G（链路速率）</td><td class="num">10<sup>6</sup> / 10<sup>9</sup></td><td>DoS、防火墙、区块链 Mbps</td></tr>
+<tr><td>MB（区块大小）</td><td class="num">10<sup>6</sup> bytes（课件惯例）</td><td>区块链 TPB；用 1024² 时括号补充另一个结果</td></tr>
+<tr><td>1 byte</td><td class="num">8 bits</td><td>所有包和交易</td></tr>
+<tr><td>1 年</td><td class="num">365 × 24 × 3600 = 31,536,000 s</td><td>暴力破解</td></tr>
+</table></div>
+</section>
+
+<section id="s1">
+<p class="kicker">01 · Brute force</p>
+<h2>密码暴力破解时间</h2>
+<p>给出字符集大小 C、密码长度 L、每秒猜测次数 R，求穷举全部密码要多少年。变体：加长密码、提高速率、换成 botnet。</p>
+<pre>N = C^L                       total possible passwords
+t = N / R                     worst-case time (s)
+years = t / 3.1536×10^7
+botnet: R_total = R_single × number of machines</pre>
+<h3>5 份卷的全部同类题 <span class="add">整理新增</span></h3>
+<div class="tbl"><table>
+<tr><th>卷 · 题</th><th>已知</th><th>答案（已验算）</th></tr>
+<tr><td>25-26 S2 Q3(a)</td><td>102 字符 × 10 位，1.2×10<sup>11</sup> 次/秒；(iv) 升级到 5×10<sup>11</sup> 次/秒</td><td class="ans">N = 1.219×10<sup>20</sup>；t = 1.016×10<sup>9</sup> s ≈ <b>32.2 年</b>；升级后 ≈ <b>7.73 年</b></td></tr>
+<tr><td>25-26 S1 Q1(a)</td><td>95 字符 × 10 位，1.5×10<sup>10</sup> 次/秒；(ii) 改 12 位；(iii) 12 位 + 500 万台 botnet</td><td class="ans"><b>126.6 年</b>；12 位 ≈ <b>1.14×10<sup>6</sup> 年</b>（× 95² = 9025）；botnet ≈ <b>0.228 年 ≈ 83 天</b></td></tr>
+<tr><td>24-25 S2 Q1(b)</td><td>96 字符 × 8 位，8×10<sup>10</sup> 次/秒；再改 10 位</td><td class="ans">N = 7.214×10<sup>15</sup>；t = 9.02×10<sup>4</sup> s ≈ <b>0.00286 年 ≈ 1.04 天</b>；10 位 ≈ <b>26.3 年</b>（× 96² = 9216）</td></tr>
+<tr><td>24-25 S1 Q3(a)(i)</td><td>102 字符 × 8 位，8×10<sup>9</sup> 次/秒</td><td class="ans">N = 1.172×10<sup>16</sup>；t = 1.46×10<sup>6</sup> s ≈ <b>0.0464 年 ≈ 17 天</b></td></tr>
+<tr><td>23-24 S2 Q3(a)(ii)</td><td>128 字符 × 8 位，8×10<sup>6</sup> 次/秒</td><td class="ans">N = 128<sup>8</sup> = 2<sup>56</sup> = 7.206×10<sup>16</sup>；t = 9.01×10<sup>9</sup> s ≈ <b>285.6 年</b></td></tr>
+</table></div>
+<div class="q"><span class="src">代表题 · 25-26 S1 Q1(a)</span><br>密码长 10 位、字符集 95 个，黑客每秒猜 15 billion（1.5×10<sup>10</sup>）次。(i) 穷举需要多少年？(ii) 长度增至 12 位，时间增加还是减少？(iii) 改用 5 million 台机器的 botnet、每台同样 15 billion/s、密码 12 位，需要多少年？</div>
+<pre>Assumptions: each character is chosen uniformly from 95 symbols;
+worst case = the whole space is searched; 1 year = 3.1536×10^7 s.
+
+(i)   N = 95^10 = 5.987×10^19
+      t = 5.987×10^19 / 1.5×10^10 = 3.992×10^9 s
+      years = 3.992×10^9 / 3.1536×10^7 ≈ 126.6 years
+
+(ii)  N = 95^12 = 5.404×10^23
+      t = 5.404×10^23 / 1.5×10^10 = 3.602×10^13 s ≈ 1.14×10^6 years
+      Time INCREASES by 95^2 = 9025 times: each extra character
+      multiplies the search space by 95 (exponential growth).
+
+(iii) R_total = 5×10^6 × 1.5×10^10 = 7.5×10^16 guesses/s
+      t = 5.404×10^23 / 7.5×10^16 = 7.205×10^6 s
+        ≈ 0.228 years (≈ 83 days)
+      A botnet divides the time by the number of machines, so long
+      passwords must be combined with lockout, rate limiting, MFA
+      and salted slow hashes.</pre>
+<h3>易错点</h3>
+<ul class="pit">
+<li>计算器按 <span class="num">95 ^ 10</span>，不要按成 10<sup>95</sup>；结果用科学计数法保留 4 位有效数字。</li>
+<li>“加长密码”必须答 <b>increase</b> 并给出倍数 C<sup>ΔL</sup>（95² = 9025、96² = 9216），说明是指数增长。</li>
+<li>结果不到 1 年时顺手换成天数，例如 0.228 年 ≈ 83 天、0.00286 年 ≈ 1.04 天。</li>
+<li>这一题的 (a) 前半通常是简答：密码的作用、长度 / 复杂度 / 复用的影响、暴力 / 字典 / 彩虹表与 MFA（刷题本期末专项 → 暴力破解有英文要点）。<span class="add">整理新增</span></li>
+</ul>
+</section>
+
+<section id="s2">
+<p class="kicker">02 · DoS / DDoS</p>
+<h2>DoS / DDoS 所需包数</h2>
+<p>攻击流量填满受害者链路就算成功。题目给链路速率和包大小，求每秒至少发多少个包；有 botnet 时再除以机器数。</p>
+<pre>packet bits  = K × 1024 × 8
+pps_total    = link bps / packet bits
+pps_per_bot  = pps_total / number of bots</pre>
+<h3>5 份卷的全部同类题 <span class="add">整理新增</span></h3>
+<div class="tbl"><table>
+<tr><th>卷 · 题</th><th>已知</th><th>答案（已验算）</th></tr>
+<tr><td>25-26 S2 Q2(b)</td><td>10 Gbps；(i) 256 K 字节包；(ii) 800 台 botnet、64 K 字节包</td><td class="ans"><b>4768.4 pps</b>；共 19,073.5 pps，<b>每台 23.84 pps</b></td></tr>
+<tr><td>24-25 S2 Q3(b)</td><td>10 Gbps；256 K 字节包</td><td class="ans"><b>4768.4 pps</b></td></tr>
+<tr><td>24-25 S1 Q3(b)(i)</td><td>10 Gbps；500 万台 botnet；64 K 字节包</td><td class="ans">共 <b>19,073.5 pps</b>；每台约 <b>0.0038 pps</b>（约每 262 秒 1 个包）</td></tr>
+<tr><td>23-24 S2 Q3(b)(ii)(iii)</td><td>(ii) 500 Mbps、256 K 字节包；(iii) 5 Gbps、512 K 字节包（Mega = 10<sup>6</sup>，K = 1024）</td><td class="ans"><b>238.4 pps</b>；<b>1192.1 pps</b>（链路 ×10、包 ×2 → 包数 ×5）</td></tr>
+</table></div>
+<p>老师 W11 复习课模拟卷说的 “500 Mbps 要 238 个包”，就是 23-24 S2 这道题。</p>
+<div class="q"><span class="src">代表题 · 25-26 S2 Q2(b)</span><br>Web server 接入 10 Gbps（G = 10<sup>9</sup>）链路。(i) 攻击者发 256 K bytes（K = 1024）的包，至少每秒多少个包才能打满链路？(ii) 改用 800 台设备的 botnet、每个包 64 K bytes，每台设备每秒至少发多少个包？</div>
+<pre>Assumptions: success = attack traffic saturates the link;
+header overhead ignored; G = 10^9, K = 1024, 1 byte = 8 bits.
+
+(i)  Link   = 10 × 10^9 = 1×10^10 bits/s
+     Packet = 256 × 1024 × 8 = 2,097,152 bits
+     pps    = 1×10^10 / 2,097,152 ≈ 4768.4 packets/s
+
+(ii) Packet      = 64 × 1024 × 8 = 524,288 bits
+     pps_total   = 1×10^10 / 524,288 ≈ 19,073.5 packets/s
+     per device  = 19,073.5 / 800 ≈ 23.84 packets/s
+     Packets 4× smaller → 4× more packets in total, but spread
+     over 800 bots each device sends very little, which makes
+     DDoS hard to detect and block.</pre>
+<h3>易错点</h3>
+<ul class="pit">
+<li>链路用十进制（10<sup>9</sup>），包用二进制（1024），byte 一定要 × 8。</li>
+<li>计算器分母加括号：<span class="num">1E10 ÷ (256 × 1024 × 8)</span>。</li>
+<li>解释句：同一包大小，链路越快所需包越多；同一链路，包越大所需包越少。</li>
+<li>原手册写的 “1 word = 16 bits（×16 代替 ×8）” 在 5 份卷里都没出现，只有题目明确用 word 作单位时才用。<span class="add">整理说明</span></li>
+</ul>
+</section>
+
+<section id="s3">
+<p class="kicker">03 · Risk score</p>
+<h2>风险分数</h2>
+<p>三个 1–5 级评分相乘，最大 125。分数主要拿在<b>等级判断</b>和<b>控制措施解释</b>上。</p>
+<pre>Risk = TL × VL × AV                 (max 5×5×5 = 125)
+Reduction % = (old - new) / old × 100%</pre>
+<div class="tbl"><table>
+<tr><th>来源</th><th>等级划分</th><th>60 分属于</th></tr>
+<tr><td>复习课模拟卷（Revision Q11）</td><td>1–29 Low · 30–59 Medium · 60–125 High</td><td>High（下边界）</td></tr>
+<tr><td>课件 sld2 P2-57</td><td>写作 “60 (48%) so medium”</td><td>Medium</td></tr>
+</table></div>
+<div class="q"><span class="src">唯一真题 · 25-26 S1 Q2(b)</span><br>医院电子病历系统：TL = 4，VL = 3，AV = 5。(i) 计算风险分数；(ii) 在医院场景下解释含义；(iii) 部署 IDPS 后 VL 降到 2，重新计算并求降低百分比。</div>
+<pre>(i)   Risk = 4 × 3 = 12, 12 × 5 = 60   (60/125 = 48% of maximum)
+(ii)  Using 1-29 Low / 30-59 Medium / 60-125 High,
+      60 is at the lower edge of HIGH. Patient data has the
+      maximum asset value and hospitals are frequent ransomware
+      targets, so the risk must be treated, not accepted.
+(iii) Risk_new = 4 × 2 × 5 = 40  → Medium
+      Reduction = (60 - 40) / 60 = 33.3%
+      The IDPS lowers only the vulnerability; TL and AV are
+      unchanged. The residual risk (40) is monitored and reduced
+      with further controls.</pre>
+<ul class="pit">
+<li>先写明采用的等级标准；60 正好在边界上，两种说法都提一句。</li>
+<li>降低百分比的分母是原分数 60，不是 125。</li>
+<li>这一题的前半是简答：风险管理流程（识别 → 评估 → 缓解 → 监控）、为什么要合规。<span class="add">整理新增</span></li>
+</ul>
+</section>
+
+<section id="s4">
+<p class="kicker">04 · RSA</p>
+<h2>RSA 密钥、加解密与签名</h2>
+<p>每份卷都考、分值最高的一类。固定流程：n → φ → 检查 e → 求 d → 平方-乘法算幂。真题里只有三种变化：<b>用谁的钥匙</b>、<b>e 是否合法</b>、<b>签名</b>。</p>
+<pre>n = p × q                  φ = (p - 1)(q - 1)
+e valid (lecturer's rule, write all three):
+   (1) 1 &lt; e &lt; φ   (2) e is prime   (3) no common factor with p-1, q-1
+d = (kφ + 1) / e           try k = 1, 2, 3 … until it divides
+PU = {e, n}                PR = {d, n}
+Encrypt C = M^e mod n      Decrypt M = C^d mod n   (receiver's keys)
+Sign    S = M^d mod n      Verify  M = S^e mod n   (sender's keys)</pre>
+<h3>5 份卷的全部同类题 <span class="add">整理新增</span></h3>
+<div class="tbl"><table>
+<tr><th>卷 · 题</th><th>已知</th><th>答案（已验算）</th></tr>
+<tr><td>25-26 S2 Q1(a)</td><td>p = 11，q = 5，e = 7，M = 9；讨论 e = 3、5</td><td class="ans">n = 55，φ = 40，<b>d = 23</b>，<b>C = 4</b>，解密回 9；e = 3 可以（d = 27），e = 5 不行</td></tr>
+<tr><td>25-26 S1 Q2(a)</td><td>p = 5，q = 13；Bob e = 7，Alice e = 5；Bob 把 m = 10 发给 Alice</td><td class="ans">n = 65，φ = 48；<b>d<sub>B</sub> = 7，d<sub>A</sub> = 29</b>；用 Alice 公钥 <b>C = 30</b>；解密回 10</td></tr>
+<tr><td>24-25 S2 Q3(a)</td><td>p = 3，q = 11，e = 7，M = 9；先判断 e 合不合法</td><td class="ans">n = 33，φ = 20；e = 7 合法；<b>d = 3</b>；<b>C = 15</b>；解密回 9</td></tr>
+<tr><td>24-25 S1 Q1(a)</td><td>p = 5，q = 11，e = 3，m = 4</td><td class="ans">n = 55，φ = 40，<b>d = 27</b>，<b>C = 9</b>，解密回 4</td></tr>
+<tr><td>23-24 S2 Q1(b)</td><td>p = 3，q = 11，e = 7，m = 9（用 Bob 的公钥、私钥加解密）</td><td class="ans"><b>d = 3</b>，<b>C = 15</b>，解密回 9（同 24-25 S2）</td></tr>
+<tr><td>复习课例题</td><td>p = 11，q = 3，e = 3，M = 8，签名</td><td class="ans">n = 33，φ = 20，d = 7；<b>S = 2</b>；验证 2<sup>3</sup> = 8</td></tr>
+</table></div>
+<div class="q"><span class="src">代表题 · 25-26 S1 Q2(a)</span><br>Alice 和 Bob 用素数 5 和 13。Bob 选公钥 e = 7，Alice 选 e = 5。(i) 求两人的私钥；(ii) Bob 要把 m = 10 机密地发给 Alice，求密文；(iii) Alice 解密并证明得到原文。</div>
+<pre>n = 5 × 13 = 65        φ = 4 × 12 = 48 = 2^4 × 3
+
+(i) Bob, e = 7:   gcd(7, 48) = 1 ✓
+      k = 1: 49 / 7 = 7  → d_B = 7       check 7×7 = 49 = 48 + 1 ✓
+      PU_B = {7, 65}, PR_B = {7, 65}   (d = e: allowed in the exam)
+    Alice, e = 5: gcd(5, 48) = 1 ✓
+      k = 1: 49/5 ×   k = 2: 97/5 ×   k = 3: 145/5 = 29 → d_A = 29
+      PU_A = {5, 65}, PR_A = {29, 65}
+
+(ii) Confidentiality → encrypt with ALICE's public key {5, 65}
+      10^2 = 100 mod 65 = 35
+      10^4 = 35^2 = 1225 mod 65 = 55
+      10^5 = 55 × 10 = 550 mod 65 = 30        → C = 30
+
+(iii) Alice decrypts with PR_A {29, 65};  29 = 16 + 8 + 4 + 1
+      30^2 = 900 mod 65 = 55      30^4 = 55^2 = 3025 mod 65 = 35
+      30^8 = 35^2 mod 65 = 55     30^16 = 55^2 mod 65 = 35
+      35 × 55 = 1925 mod 65 = 40
+      40 × 35 = 1400 mod 65 = 35
+      35 × 30 = 1050 mod 65 = 10              → M = 10 = original ✓</pre>
+<h3>变化一 · e 不合法（25-26 S2 Q1(a)）</h3>
+<p>p = 11、q = 5，φ = 40 = 2<sup>3</sup> × 5，讨论 e = 3、5、7。e = 3 和 e = 7 与 40 互质，合法；<b>e = 5 时 gcd(5, 40) = 5 ≠ 1，不合法</b>：5d = 40k + 1 左边是 5 的倍数，右边除以 5 余 1，d 不存在。按老师口径写：5 是 p−1 = 10 的因子。快速判断：把 p−1、q−1 分解质因数，e 含其中任一因数就不能用；它们必为偶数，所以 e 不能是 2。</p>
+<h3>变化二 · 数字签名（复习课例题）</h3>
+<pre>p = 11, q = 3, e = 3 → n = 33, φ = 20, d = 21/3 = 7
+Sign M = 8 with PR {7, 33}:
+  8^2 = 64 mod 33 = 31
+  8^4 = 31^2 = 961 mod 33 = 4
+  8^7 = 4 × 31 × 8 = 992 mod 33 = 2              → S = 2
+Verify with PU {3, 33}:
+  2^3 = 8 = M ✓   (authenticity, integrity, non-repudiation)</pre>
+<h3>易错点</h3>
+<ul class="pit">
+<li><b>加密用接收方公钥，签名用发送方私钥</b>。“Bob 发给 Alice”就用 Alice 的 e。</li>
+<li><span class="tag">陷阱</span>25-26 S1 如果误用 Bob 的公钥 {7, 65} 加密，会得到 10<sup>7</sup> mod 65 = 10 = M：密文等于明文，一看就知道钥匙用错了。<span class="add">整理新增</span></li>
+<li>a mod n 的算法：a ÷ n 取整得 q，再算 a − q × n。每乘一次就 mod 一次，避免超过计算器的 10 位。</li>
+<li>公私钥写成 {e, n}、{d, n} 的形式；解密后写 “= original M ✓”。</li>
+<li>e = d（如 25-26 S1 的 Bob）在考试里允许，老师 W11 说过，不是算错。<span class="add">整理新增</span></li>
+</ul>
+</section>
+
+<section id="s5">
+<p class="kicker">05 · Diffie-Hellman</p>
+<h2>Diffie-Hellman 密钥交换</h2>
+<p>给公开的素数 p、生成元 g 和双方私钥 a、b，求公开值 A、B 和共享密钥。计算方法与 RSA 相同，但更短。</p>
+<pre>Alice: A = g^a mod p      Bob: B = g^b mod p      (sent publicly)
+Alice: s = B^a mod p      Bob: s = A^b mod p
+Why equal: B^a = (g^b)^a = g^(ab) = (g^a)^b = A^b  (mod p)
+Fermat: g^(p-1) ≡ 1 (mod p)        x ≡ p - 1  ⇒  treat x as -1</pre>
+<h3>5 份卷的全部同类题 <span class="add">整理新增</span></h3>
+<div class="tbl"><table>
+<tr><th>卷 · 题</th><th>已知</th><th>答案（已验算）</th></tr>
+<tr><td>25-26 S2 Q2(a)</td><td>p = 13，g = 5，a = 7，b = 6（另问 PFS 与 TLS 1.3 的 EDH）</td><td class="ans"><b>A = 8，B = 12，K = 12</b></td></tr>
+<tr><td>24-25 S2 Q2(a)</td><td>p = 7，g = 5，a = 6，b = 4</td><td class="ans"><b>A = 1，B = 2，K = 1</b> → 弱密钥（a = p − 1）</td></tr>
+<tr><td>24-25 S1 Q2(a)</td><td>p = 7，g = 5，a = 7，b = 4</td><td class="ans"><b>A = 5，B = 2，K = 2</b>（a = p，所以 A = g；要写明假设）</td></tr>
+<tr><td>23-24 S2 Q2(b)</td><td>p = 11，g = 5，a = 6，b = 7；(iv) 攻击者知道私密数？</td><td class="ans"><b>A = 5，B = 3，K = 3</b>；能算出 K</td></tr>
+<tr><td>复习课 / P4-62</td><td>p = 23，g = 5，a = 6，b = 15</td><td class="ans"><b>A = 8，B = 19，K = 2</b>（5<sup>15</sup> 要分步取模）</td></tr>
+</table></div>
+<div class="q"><span class="src">代表题 · 23-24 S2 Q2(b)</span><br>p = 11，g = 5，Alice 私钥 a = 6，Bob 私钥 b = 7。(i) Alice 公钥；(ii) Bob 公钥；(iii) 计算共享密钥并说明双方为何相同；(iv) 攻击者如果知道 a 或 b，能否算出共享密钥？</div>
+<pre>Powers of 5 mod 11:
+  5^2 = 25 mod 11 = 3              5^4 = 3^2 = 9
+  5^6 = 9 × 3 = 27 mod 11 = 5      5^7 = 5 × 5 = 25 mod 11 = 3
+(i)   A = 5^6 mod 11 = 5
+(ii)  B = 5^7 mod 11 = 3
+(iii) Alice: s = B^a = 3^6
+        3^2 = 9,  3^4 = 81 mod 11 = 4,  3^6 = 4 × 9 = 36 mod 11 = 3
+      Bob:   s = A^b = 5^7 mod 11 = 3
+      Both obtain s = 3 ✓  because (g^b)^a = (g^a)^b = g^(ab) mod p.
+(iv)  YES. p, g, A, B travel in clear. Knowing a = 6 the attacker
+      computes B^a = 3^6 mod 11 = 3 (or with b: A^b = 5^7 mod 11 = 3).
+      Security rests on keeping a, b secret; recovering them from
+      A and B is the discrete logarithm problem, infeasible for
+      large p.</pre>
+<h3>变化 · 弱密钥（24-25 S2 Q2(a)）</h3>
+<p>p = 7、g = 5、a = 6、b = 4 时，a = p − 1，由 Fermat 小定理得 A = 5<sup>6</sup> mod 7 = 1，共享密钥 s = 1<sup>4</sup> = 2<sup>6</sup> mod 7 = 1。算出 1 不是算错，要指出这是弱密钥：攻击者看到 A = 1 就知道密钥是 1。私钥应取 1 &lt; a &lt; p − 1，且 p 要非常大。同理 a = p（24-25 S1）会让 A = g。</p>
+<h3>易错点</h3>
+<ul class="pit">
+<li>s 要双方各算一次，并写 “both obtain the same key ✓”。</li>
+<li>论述必提：DH 只交换密钥、不加密、不认证，所以怕 MITM；用签名、证书（authenticated DH）防御。TLS 1.3 用临时 DH（EDH）实现前向保密。</li>
+<li>幂超过 10 位（如 5<sup>15</sup>）计算器放不下，要拆开边乘边取模。<span class="add">整理新增</span></li>
+</ul>
+</section>
+
+<section id="s6">
+<p class="kicker">06 · Firewall</p>
+<h2>防火墙吞吐量</h2>
+<p>防火墙的瓶颈是<b>每秒处理的包数</b>而不是 bit 数。包越小，同样的 pps 承载的 Gbps 越少，这就是小包 DDoS 的原理。</p>
+<pre>A. FW throughput (bps) = pps limit × packet bytes × 8
+                         → compare with the link bps
+B. Required pps        = link bps / (packet bytes × 8)
+                         → compare with the firewall pps limit
+   Use one method, check with the other.</pre>
+<h3>真题与课件例题 <span class="add">整理新增</span></h3>
+<div class="tbl"><table>
+<tr><th>来源</th><th>已知</th><th>答案（已验算）</th></tr>
+<tr><td>25-26 S1 Q3(a)</td><td>100 Gbps 链路；防火墙 800,000 pps；包 8,000 bytes；(iii) 包降到 500 bytes</td><td class="ans"><b>51.2 Gbps</b>，扛不住（需要 1,562,500 pps ≈ 1.95 倍）；小包时 <b>3.2 Gbps</b></td></tr>
+<tr><td>课件 P5-76 / 复习课 M10</td><td>1 Gbps，1000 bytes，防火墙 200,000 pps</td><td class="ans">需要 <b>125,000 pps</b> → 扛得住</td></tr>
+<tr><td>课件 P5-78</td><td>同上，防火墙 100,000 pps</td><td class="ans">125,000 &gt; 100,000 → 扛不住</td></tr>
+</table></div>
+<div class="q"><span class="src">代表题 · 25-26 S1 Q3(a)</span><br>数据中心经 100 Gbps 链路接入，边界防火墙最多处理 800,000 pps，平均包 8,000 bytes。(i) 防火墙的有效最大吞吐量（Gbps）；(ii) 能否支撑链路满载；(iii) 包降到 500 bytes（DDoS 小包）时重新计算。</div>
+<pre>Assumptions: 1 byte = 8 bits, G = 10^9; the pps rate is the
+only limit; overheads ignored.
+
+(i)   800,000 × 8,000 × 8 = 5.12×10^10 bps = 51.2 Gbps
+(ii)  51.2 Gbps &lt; 100 Gbps → the firewall CANNOT sustain full
+      link utilisation.
+      Check: required pps = 10^11 / 64,000 = 1,562,500 pps
+             ≈ 1.95 × the firewall capacity.
+      The firewall is the bottleneck (queuing, packet loss):
+      upgrade it, run firewalls in parallel with load balancing,
+      or use hardware acceleration.
+(iii) 800,000 × 500 × 8 = 3.2×10^9 bps = 3.2 Gbps
+      (only 3.2% of the link)
+      Per-packet work is the same regardless of size, so 16×
+      smaller packets give 16× less throughput; small-packet
+      DDoS floods exploit this.</pre>
+<ul class="pit">
+<li>题目问 “in Gbps”，最后一定 ÷ 10<sup>9</sup>。</li>
+<li>这一题的前半是简答：防火墙类型（包过滤、SPI、代理、NGFW）和各自的效果；老师的比喻是“守门员 / 保镖”。<span class="add">整理新增</span></li>
+</ul>
+</section>
+
+<section id="s7">
+<p class="kicker">07 · Blockchain（Q4）</p>
+<h2>区块链 TPS 与数据吞吐量</h2>
+<p>两种问法：由区块参数求 TPB 和 TPS，或者由 TPS 求 Mbps。只有乘除，但三步换算都要写出来。老师 W10：课件 P6-34~36 的 5 个例题 “very, very important”。</p>
+<pre>TPB  = block size (bytes) / transaction size (bytes)   round DOWN
+TPS  = TPB / block interval (s)
+Mbps = TPS × transaction bytes × 8 / 10^6
+1 MB = 10^6 bytes (lecture convention);
+use 1024 only when the question says K = 1024</pre>
+<h3>真题与课件例题 <span class="add">整理新增</span></h3>
+<div class="tbl"><table>
+<tr><th>来源</th><th>已知</th><th>答案（已验算）</th></tr>
+<tr><td>25-26 S2 Q4(a)</td><td>(i) 750 TPS × 400 bytes；(ii) 每 300 s 一块、上限 2 MB、每笔 350 bytes</td><td class="ans"><b>2.4 Mbps</b>；<b>5714 笔/块</b>（≈ 19.05 TPS；按 1024² 是 5991）</td></tr>
+<tr><td>25-26 S1 Q4(b)</td><td>480 s、5 MB、500 bytes；(iii) 升级后 15 s、每块 100 笔</td><td class="ans"><b>10,000 笔/块</b>；<b>20.83 TPS</b>；升级后 <b>6.67 TPS</b></td></tr>
+<tr><td>24-25 S2 Q4(a)(i)</td><td>500 TPS × 500 bytes</td><td class="ans"><b>2 Mbps</b></td></tr>
+<tr><td>复习课 Q15</td><td>800 TPS × 1 K（K = 1024）</td><td class="ans"><b>6.5536 Mbps</b></td></tr>
+<tr><td>课件 P6-34~36</td><td>例 1–5</td><td class="ans">4000 笔/块、6.67 TPS；6.67 TPS；2 Mbps；1.2 Mbps；5.76 Mbps</td></tr>
+</table></div>
+<div class="q"><span class="src">问法 A · 25-26 S1 Q4(b)</span><br>出块间隔 480 秒，区块上限 5 MB，平均交易 500 bytes。(i) 每块最多几笔交易；(ii) 理论 TPS；(iii) 升级后出块间隔 15 秒、平均每块 100 笔，有效 TPS 是多少？</div>
+<pre>(i)   TPB = 5×10^6 / 500 = 10,000 transactions/block
+(ii)  TPS = 10,000 / 480 ≈ 20.83 TPS
+(iii) TPS = 100 / 15 ≈ 6.67 TPS
+      Blocks are 32× more frequent but carry 100× fewer
+      transactions, so the effective TPS FALLS (20.83 → 6.67).
+      TPS depends on block capacity AND interval; faster blocks
+      only cut confirmation latency.</pre>
+<div class="q"><span class="src">问法 B · 25-26 S2 Q4(a)(i)</span><br>网络每秒处理 750 笔交易，每笔平均 400 bytes，求最大数据吞吐量（Mbps）。</div>
+<pre>bytes/s = 750 × 400 = 300,000 bytes/s
+bits/s  = 300,000 × 8 = 2,400,000 bits/s
+Mbps    = 2,400,000 / 10^6 = 2.4 Mbps</pre>
+<h3>易错点</h3>
+<ul class="pit">
+<li>TPB 向下取整：2 MB ÷ 350 B = 5714.29 → <b>5714</b>（按 1024² 算是 5991，可括号补充）。</li>
+<li>复习课 Q15 明确 K = 1024：800 × 1024 × 8 ÷ 10<sup>6</sup> = <b>6.5536 Mbps</b>。</li>
+<li>课件例 4 有笔误：150,000 × 8 = 1,200,000（课件印成 12,000,000），结果 1.2 Mbps 是对的。</li>
+<li>Q4 另外 10–15 分是简答：组成与类型、trustless、PoW / PoS 与能耗、比特币交易流程、DeFi 优缺点、智能合约优点（刷题本期末专项 → 区块链有英文要点）。<span class="add">整理新增</span></li>
+</ul>
+</section>
+
+<section id="diff">
+<p class="kicker">Notes</p>
+<h2>整理说明：和原手册的差别</h2>
+<ul class="pit">
+<li><b>验算</b>：原手册和 5 份卷里的每一个计算都用程序重算过，<b>原手册没有算错的地方</b>；题型出现次数（暴力破解 5/5、RSA 5/5、DH 4/5、DoS 4/5、区块链 3/5、风险分 1/5、防火墙 1/5）也和原卷一致。</li>
+<li><b>补全</b>：原手册“重复的计算方式只保留一道代表题”；这里每类都补了 5 份卷的全部同类题和答案（标 <span class="add">整理新增</span>），新增了“哪年考了哪类”的总览表。</li>
+<li><b>RSA 选 e</b>：原手册写 gcd(e, φ) = 1；老师课上要求写三个条件（1 &lt; e &lt; φ、e 是素数、和 p−1、q−1 没有公因子），期末按老师的写。</li>
+<li><b>“1 word = 16 bits”</b>：原手册的单位表列了这一项，但 5 份卷里都没出现，只在题目明确定义时才用。</li>
+<li><b>答题规则</b>：加入了老师 W11 复习课说的评分方式（每点 2 分、公式 → 代入 → 结果、理论小问必答、每题新起一页）。</li>
+<li>原手册里的 “Revision Q4 / Q10 / Q11 / Q15” 指复习课 PPT 里的模拟卷题号。</li>
+</ul>
+<p class="foot">依据：同学分享的《EE6102 七类计算题速查手册》、5 份往年期末卷（NTU Library 扫描版）、课件 sld1–sld6、老师 W2–W12 上课录音。个人复习资料，非官方答案。</p>
+</section>
+</main>
+</body>
+</html>

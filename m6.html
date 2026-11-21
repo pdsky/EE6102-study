@@ -234,12 +234,53 @@
 <p>电子支付<span class="zhen">（electronic payment）</span>的好处：快、方便、能查账；坏处：欺诈<span class="zhen">（fraud）</span>（电商<span class="zhen">（e-commerce）</span>欺诈<span class="zhen">（fraud）</span>每年增长约 30%）、缺乏匿名性<span class="zhen">（anonymity）</span>（个人数据存在支付系统里，加密货币<span class="zhen">（cryptocurrency）</span>除外）、依赖网络。网上刷信用卡<span class="zhen">（credit card）</span>的局限：双方都无法被完全认证<span class="zhen">（authentication）</span>；商家<span class="zhen">（merchant）</span>要付约 3.5% 加每笔 20–30 美分的手续费<span class="zhen">（transaction fee）</span>；很多人（年轻人、低收入者）没有信用卡<span class="zhen">（credit card）</span>。</p>
 <h3>电子支付<span class="zhen">（electronic payment）</span>的三个目标（P6-49）</h3>
 <ul><li><b>Integrity 完整性</b>：钱不能被伪造<span class="zhen">（forgery）</span>，合法交易一定兑现；</li><li><b>Accountability 可问责</b>：交易事后不能否认，纠纷能高效解决；</li><li><b>Privacy 隐私</b>：某些参与方的身份不暴露给其他方，数字现金<span class="zhen">（digital cash）</span>不能被追踪到付款人或收款人。</li></ul>
-<h3>数字现金<span class="zhen">（digital cash）</span>的两大难题（P6-55、P6-56）</h3>
-<p>理想的数字现金<span class="zhen">（digital cash）</span>应该安全、匿名、便携、可重复使用、好用，但没有已知系统能全部做到。两大难题：</p>
-<ol><li><b>怎样保证匿名？</b></li><li><b>怎样防止双花（double spending）？</b>数字代币<span class="zhen">（digital token）</span>本质上是一个文件，<b>文件可以被复制</b>，同一枚“币”就可能被花两次。银行的解法是用中心化的账本<span class="zhen">（ledger）</span>记录谁拥有什么；比特币<span class="zhen">（Bitcoin）</span>的解法是用<b>公开的区块链<span class="zhen">（blockchain）</span> + PoW</b>，不需要银行。</li></ol>
+<h3>数字现金<span class="zhen">（digital cash）</span>的两大难题（P6-50～P6-56）</h3>
+<p>纸币有两个天然的好处：你把 10 元给店家，<b>你手里就没了</b>；店家<b>也不知道你是谁</b>。理想的数字现金<span class="zhen">（digital cash）</span>应该安全、匿名、便携、可重复使用、好用（P6-55），但课件说 “no known system satisfies them all”，卡在两个难题上：<b>① 怎样保证匿名（anonymity）？② 怎样防止双花（double spending）？</b></p>
+<h3>① 怎样保证匿名（anonymity）</h3>
+<p><b>问题在哪</b>（P6-50）：最简单的电子币是“银行签名<span class="zhen">（signature）</span>的币”：取钱时银行给币做数字签名<span class="zhen">（digital signature）</span>，商家<span class="zhen">（merchant）</span>验证银行的签名后收下，再拿去银行兑现。课件指出两个毛病：“Customer can copy coin and double spend”，以及 “The bank learns about every transaction by customer and merchant”：你在哪花了多少钱，银行全知道。老师 W12 的原话意思是：<b>从生成到消费，银行全都知道，完全不匿名。</b></p>
+<div class="key box"><span class="bt">为什么难：匿名和防双花<span class="zhen">（double spending）</span>天生冲突</span><p>要防止一枚币被花两次，就得有人检查每一枚币；而检查的人，自然就会看到“谁在花哪一枚币”。</p></div>
+<p><b>课件给的办法：数字信封<span class="zhen">（digital envelope）</span></b>（P6-54 那张图，本质是<b>盲签名（blind signature）</b>）：</p>
+<div class="stepper"><div class="sh"><span>数字信封：银行签了名，却看不到币</span><span class="ctr"></span></div>
+<div class="st"><p><b>第 1 步：</b>Alice 自己做一枚空白币，带一个<b>随机编号</b>，然后装进“数字信封”封好。</p></div>
+<div class="st"><p><b>第 2 步：</b>银行从 Alice 的账户扣 1 元，<b>隔着信封</b>“压印”（emboss）上自己的签名<span class="zhen">（signature）</span>。银行<b>看不到里面的币号</b>。</p></div>
+<div class="st"><p><b>第 3 步：</b>Alice 拆开信封取出币。币上有银行的有效签名<span class="zhen">（signature）</span>，但银行从没见过这个编号。</p></div>
+<div class="st"><p><b>第 4 步：</b>Alice 把币花给商家<span class="zhen">（merchant）</span>，商家拿去银行兑现。银行认得自己的“压印”，于是兑付，<b>但无法把这枚币和 Alice 联系起来</b>。</p></div>
+<div class="sf"><button class="btn" data-prev>← 上一步</button><button class="btn pri" data-next>下一步 →</button></div></div>
+<div class="analogy box"><span class="bt">类比</span><p>信封里垫了一张复写纸。银行在信封外面签字，签名<span class="zhen">（signature）</span>透过复写纸印到了里面的币上，但银行始终没看到币。所以银行能保证“这枚币是真的”，却不知道“是谁花的”。</p></div>
+<div class="pitfall box"><span class="bt">易错点：比特币<span class="zhen">（Bitcoin）</span>不是完全匿名</span><p>比特币<span class="zhen">（Bitcoin）</span>只是<b>伪匿名（pseudo-anonymous）</b>：地址不是你的名字，但所有交易都公开写在区块链<span class="zhen">（blockchain）</span>上，可以像钞票序列号<span class="zhen">（serial number）</span>一样一路追踪。老师举过例子：被偷的币可以被追踪，只要还没花出去、没混进别的币，就能追回。考试别写“Bitcoin is fully anonymous”。</p></div>
+<h3>② 怎样防止双花（double spending）</h3>
+<p><b>问题在哪</b>（P6-56）：双花就是 “the same single digital token can be spent more than once”，原因是 “a digital token consists of a digital file that can be duplicated or falsified”。纸币给出去就没了；而数字币只是一个文件，可以发给商家<span class="zhen">（merchant）</span> A，再原样复制一份发给商家<span class="zhen">（merchant）</span> B。</p>
+<div class="tbl"><table>
+<tr><th>办法</th><th>怎么做</th><th>代价</th></tr>
+<tr><td><b>银行：中心化账本</b><span class="zhen">（centralized ledger）</span>（P6-56）</td><td>银行用一本账记录“哪个编号的币属于谁、有没有花过”。商家<span class="zhen">（merchant）</span>来兑现时，银行先查编号，花过的就拒收。</td><td>银行必须一直在线；所有人都得<b>信任银行</b>；银行是<b>单点故障<span class="zhen">（single point of failure）</span></b>；银行看得到所有交易，<b>又没有匿名了</b>。</td></tr>
+<tr><td><b>比特币<span class="zhen">（Bitcoin）</span>：公开的分布式账本<span class="zhen">（distributed ledger）</span> + PoW</b>（P6-55：2009 年比特币<span class="zhen">（Bitcoin）</span>解决了双花<span class="zhen">（double spending）</span>）</td><td>账本<span class="zhen">（ledger）</span>复制在全网每个节点<span class="zhen">（node）</span>上，交易公开广播；节点检查发送方是否真的还有这笔<b>没花过</b>的币；矿工<span class="zhen">（miner）</span>把交易打包成块并做 PoW；块上链后靠哈希<span class="zhen">（hash）</span>和后面的块锁死。</td><td>不用信任任何一方，但所有交易都公开（只能伪匿名）；PoW 耗电、慢。</td></tr>
+</table></div>
+<div class="stepper"><div class="sh"><span>比特币<span class="zhen">（Bitcoin）</span>怎样拦住一次双花<span class="zhen">（double spending）</span></span><span class="ctr"></span></div>
+<div class="st"><p><b>第 1 步：</b>Nick 手里只有 0.5 BTC，却同时发出两笔交易：一笔给 Rose，一笔给 Tom，花的是<b>同一笔</b>币。</p></div>
+<div class="st"><p><b>第 2 步：</b>两笔交易都广播到全网。每个节点<span class="zhen">（node）</span>都对照自己那份公开账本<span class="zhen">（ledger）</span>检查：这 0.5 BTC 之前有没有被花过？</p></div>
+<div class="st"><p><b>第 3 步：</b>矿工<span class="zhen">（miner）</span>做 PoW，谁先挖出新块，谁就把其中<b>一笔</b>（比如给 Rose 的）写进区块<span class="zhen">（block）</span>。</p></div>
+<div class="st"><p><b>第 4 步：</b>新块传遍全网后，给 Tom 的那笔变成“花已经花过的钱”，<b>所有节点<span class="zhen">（node）</span>都拒绝它</b>。</p></div>
+<div class="st"><p><b>第 5 步：</b>想改历史，就得把那个块和后面所有块的 PoW 全部重做，还要压过全网一半以上的算力<span class="zhen">（computing power）</span>（<b>51% 攻击</b>），几乎不可能。所以收款方通常等几个块确认后才算到账。</p></div>
+<div class="sf"><button class="btn" data-prev>← 上一步</button><button class="btn pri" data-next>下一步 →</button></div></div>
+<h3>一张表记住</h3>
+<div class="tbl"><table>
+<tr><th></th><th>难在哪</th><th>银行的做法</th><th>比特币<span class="zhen">（Bitcoin）</span>的做法</th></tr>
+<tr><td><b>① 匿名</b></td><td>检查币的人会看到谁在花</td><td>数字信封（盲签名<span class="zhen">（blind signature）</span>）：银行签了名，却看不到币号</td><td>伪匿名：地址不是名字，但交易全公开、可追踪</td></tr>
+<tr><td><b>② 双花<span class="zhen">（double spending）</span></b></td><td>数字文件可以复制</td><td>中心化账本<span class="zhen">（ledger）</span>查编号（要信任银行、单点故障<span class="zhen">（single point of failure）</span>、没隐私<span class="zhen">（privacy）</span>）</td><td>公开分布式账本<span class="zhen">（distributed ledger）</span> + PoW：先上链的那笔有效，上链后改不了</td></tr>
+</table></div>
+<p><b>两者的取舍</b>：比特币<span class="zhen">（Bitcoin）</span>靠“所有交易公开”解决了双花<span class="zhen">（double spending）</span>，代价就是做不到完全匿名。这正好印证了课件那句 “no known system satisfies them all”。</p>
+<div class="exam box"><span class="bt">期末英文答题模板（Q4 简答，每点约 2 分）</span>
+<p><b>Anonymity:</b> <span class="en">With bank-signed e-coins the bank learns every transaction. A digital envelope (blind signature) lets the bank sign a coin without seeing its serial number, so the coin cannot be linked to the customer. Bitcoin is only pseudo-anonymous: addresses are not names, but all transactions are public and traceable.</span></p>
+<p><b>Double spending:</b> <span class="en">A digital token is a file that can be copied, so the same coin could be spent twice. Banks solve this with a centralised ledger of who owns what, which requires trusting the bank and gives up privacy. Bitcoin uses a public distributed ledger: nodes verify that the coins are unspent, miners add transactions to blocks with Proof of Work, and once a transaction is in the chain it cannot be changed, so a second spend of the same coin is rejected.</span></p></div>
 <div class="check" data-a="1"><p class="cq">“同一枚数字代币<span class="zhen">（digital token）</span>被花了不止一次”，这叫？</p>
 <div class="opts"><button class="opt">Fiat money</button><button class="opt">Double spending</button><button class="opt">Coinbase</button></div>
 <div class="cx"><p>双花。根源是数字文件可以被复制。</p></div></div>
+<div class="check" data-a="2"><p class="cq">关于比特币<span class="zhen">（Bitcoin）</span>的匿名性<span class="zhen">（anonymity）</span>，哪个说法对？</p>
+<div class="opts"><button class="opt">完全匿名，交易无法追踪</button><button class="opt">完全实名，地址就是身份证号</button><button class="opt">伪匿名：地址不是名字，但交易公开可追踪</button></div>
+<div class="cx"><p>伪匿名（pseudo-anonymous）。所有交易都公开在链上，可以一路追踪。</p></div></div>
+<div class="check" data-a="0"><p class="cq">P6-54 的“数字信封”主要解决哪个问题？</p>
+<div class="opts"><button class="opt">银行签了名，却不知道币是谁花的（匿名）</button><button class="opt">数字币被复制（双花<span class="zhen">（double spending）</span>）</button><button class="opt">交易太慢（吞吐量<span class="zhen">（throughput）</span>）</button></div>
+<div class="cx"><p>匿名。银行隔着信封签名<span class="zhen">（signature）</span>，看不到币号，所以无法把币和 Alice 联系起来。防双花<span class="zhen">（double spending）</span>还是要靠账本<span class="zhen">（ledger）</span>。</p></div></div>
 </section>
 
 <section class="sec" id="crypto">
