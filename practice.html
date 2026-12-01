@@ -4114,7 +4114,7 @@ var FU={
 function fuOf(t,o){return o.fu!==undefined?o.fu:rint(0,FU[t].length-1)}
 function fuStep(t,i,lab){return step(lab,'Short answer（按要点写，每点约 2 分）','<p class="en-ans"><b>'+FU[t][i].q+'</b></p>'+FU[t][i].a)}
 function qHead(t,i,marks){return '<b>Question ('+marks+' marks)</b><ol type="a"><li>'+FU[t][i].q+'</li><li>'}
-function lg(v){return {log:Math.log10(v)}}
+function lgCheck(v){return {log:Math.log10(v)}}
 
 function bruteItem(o){
   var N=Math.pow(o.cs,o.len),T=N/o.rate,Y=T/31536000,fu=fuOf('brute',o);
@@ -4122,8 +4122,8 @@ function bruteItem(o){
   var en=qHead('brute',fu,15)+'A password is built from <b>'+o.cs+'</b> possible characters and is <b>'+o.len+'</b> characters long. An attacker can test <b>'+bigTxt(o.rate)+'</b> passwords per second.<ol type="i"><li>Calculate the total number of possible passwords.</li><li>Calculate the worst-case time to search the entire password space, in seconds and in years.</li>'+
     (two?'<li>'+(two.bots?'The attacker now uses a botnet of <b>'+bigTxt(two.bots)+'</b> computers, each with the same speed.':'The attacker upgrades the system to <b>'+bigTxt(two.rate)+'</b> attempts per second.')+' How long (in years) will the exhaustive search take now?</li>':'')+'</ol></li></ol><p>Show detailed calculations and clearly specify your assumptions.</p>';
   var zh='(a) 简答（见英文）。(b) 密码由 '+o.cs+' 种字符组成、长 '+o.len+' 位，攻击者每秒试 '+bigTxt(o.rate)+' 次。(i) 总共有多少种密码？(ii) 穷举最坏要多少秒、多少年？'+(two?'(iii) '+(two.bots?'改用 '+bigTxt(two.bots)+' 台机器的僵尸网络，':'速度提高到每秒 '+bigTxt(two.rate)+' 次，')+'现在要多少年？':'');
-  var f=[{k:'n',l:'组合数',v:N,c:lg(N)},{k:'t',l:'时间（秒）',v:T,c:lg(T)},{k:'y',l:'时间（年）',v:Y,c:lg(Y)}];
-  if(two)f.push({k:'y2',l:'(iii) 时间（年）',v:two.Y,c:lg(two.Y)});
+  var f=[{k:'n',l:'组合数',v:N,c:lgCheck(N)},{k:'t',l:'时间（秒）',v:T,c:lgCheck(T)},{k:'y',l:'时间（年）',v:Y,c:lgCheck(Y)}];
+  if(two)f.push({k:'y2',l:'(iii) 时间（年）',v:two.Y,c:lgCheck(two.Y)});
   var kh=fuStep('brute',fu,'(a)')+
    step('(b)(i)','Number of possible passwords','<span class="eq">Combinations = (character set size)<sup>length</sup> = '+o.cs+'<sup>'+o.len+'</sup> = <b>'+sci(N)+'</b></span>')+
    step('(b)(ii)','Worst-case time','<span class="eq">Time = combinations ÷ attempts per second = '+sci(N)+' ÷ '+sci(o.rate)+' = <b>'+sci(T)+' seconds</b></span><span class="eq">1 year = 60 × 60 × 24 × 365 = 31,536,000 seconds</span><span class="eq">Time = '+sci(T)+' ÷ 31,536,000 = <b>'+sci(Y)+' years</b></span>'+(Y<1?'<p>（不到 1 年：约 '+nf(T/86400,2)+' 天 = '+nf(T/3600,2)+' 小时。题目要年就写年，再补一句换算。）</p>':''))+
@@ -4207,8 +4207,8 @@ function bruteItem2(o){
   var en=qHead('brute',fu,15)+'A password policy requires <b>'+o.len+'</b>-character passwords chosen from <b>'+o.cs+'</b> possible characters. An attacker can test <b>'+bigTxt(o.rate)+'</b> passwords per second.<ol type="i"><li>How long (in years) would it take to exhaustively search all possible passwords?</li><li>Will the cracking time increase or decrease if the password length is changed to <b>'+o.len2+'</b> characters (same speed)? Show the calculation and justify.</li>'+
     (o.bots?'<li>Calculate the time (in years) if the attacker controls a botnet of <b>'+bigTxt(o.bots)+'</b> computers, each with the same speed, and the password has <b>'+o.len2+'</b> characters.</li>':'')+'</ol></li></ol><p>Show detailed calculations and clearly specify your assumptions.</p>';
   var zh='(a) 简答（见英文）。(b) 密码 '+o.len+' 位、'+o.cs+' 种字符，每秒试 '+bigTxt(o.rate)+' 次。(i) 穷举要多少年？(ii) 改成 '+o.len2+' 位，时间变长还是变短？算出来并说明。'+(o.bots?'(iii) 改用 '+bigTxt(o.bots)+' 台机器的僵尸网络、密码 '+o.len2+' 位，要多少年？':'');
-  var f=[{k:'n',l:'(i) 组合数',v:N1,c:lg(N1)},{k:'y',l:'(i) 时间（年）',v:Y1,c:lg(Y1)},{k:'y2',l:'(ii) '+o.len2+' 位时间（年）',v:Y2,c:lg(Y2)}];
-  if(o.bots)f.push({k:'y3',l:'(iii) botnet 时间（年）',v:Y3,c:lg(Y3)});
+  var f=[{k:'n',l:'(i) 组合数',v:N1,c:lgCheck(N1)},{k:'y',l:'(i) 时间（年）',v:Y1,c:lgCheck(Y1)},{k:'y2',l:'(ii) '+o.len2+' 位时间（年）',v:Y2,c:lgCheck(Y2)}];
+  if(o.bots)f.push({k:'y3',l:'(iii) botnet 时间（年）',v:Y3,c:lgCheck(Y3)});
   var kh=fuStep('brute',fu,'(a)')+
    step('(b)(i)',o.len+' characters','<span class="eq">N = '+o.cs+'<sup>'+o.len+'</sup> = <b>'+sci(N1)+'</b></span><span class="eq">t = N ÷ R = '+sci(N1)+' ÷ '+sci(o.rate)+' = '+sci(T1)+' s</span><span class="eq">years = '+sci(T1)+' ÷ 3.1536 × 10<sup>7</sup> = <b>'+sci(Y1)+' years</b>'+daysTxt(T1)+'</span>')+
    step('(b)(ii)',o.len2+' characters','<span class="eq">N = '+o.cs+'<sup>'+o.len2+'</sup> = '+sci(N2)+'；t = '+sci(T2)+' s = <b>'+sci(Y2)+' years</b>'+daysTxt(T2)+'</span><p class="en-ans">The time <b>INCREASES</b> by '+o.cs+'<sup>'+(o.len2-o.len)+'</sup> = '+nf(ratio,0)+' times: each extra character multiplies the search space by '+o.cs+' (exponential growth), so longer passwords are much harder to brute-force.</p>')+
